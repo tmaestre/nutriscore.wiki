@@ -7,27 +7,29 @@ Cette opération est répétée de façon périodique, en continu jusqu'à l'arr
 
 ## 1. Exécution:
 
-	- L'application peut être démarrée en exécutant l'archive java "nutriscore.jar".
-	- Il est également possible de lancer l'application en ligne de commande en se placant dans le répertoire du fichier : 
-		>java -jar ./nutriscore.jar
+* L'application peut être démarrée en exécutant l'archive java "nutriscore.jar".
+* Il est également possible de lancer l'application en ligne de commande en se placant dans le répertoire du fichier : 
+`java -jar ./nutriscore.jar`
 
 
 ## 2. Requête de nombre aléatoire:
 
 	Afin de pouvoir mettre à jour la valeur du slider, une requête HTTP est effectuée sur le site [https://api.random.org](https://api.random.org)
 	Une clé d'API doit être au préalable récupérée sur le site pour être passée en paramètre de la requête
-		_URL: https://api.random.org/json-rpc/2/invoke_
-		_Verbe HTTP: POST_
-		_Méthode d'API: "generateIntegers"_
-		_Version d'API: 2.0_
+* _URL: https://api.random.org/json-rpc/2/invoke_
+* _Verbe HTTP: POST_
+* _Méthode d'API: "generateIntegers"_
+* _Version d'API: 2.0_
 		
 	La configuration actuelle demande un unique nombre entier aléatoire compris entre 0 et 4 
 	afin de pouvoir mettre à jour le slider selon les correspondances suivantes:
-		0 => A
-		1 => B
-		2 => C
-		3 => D
-		4 => E
+
+* 0 -> A
+* 1 -> B
+* 2 -> C
+* 3 -> D
+* 4 -> E
+
 	
 	
 ## 3. Tâche périodique (timer):
@@ -37,13 +39,13 @@ Cette opération est répétée de façon périodique, en continu jusqu'à l'arr
 	
 ## 4. Classes principales de l'application:
 	
-**	Nutriscore.java:**
-		- Construction de l'IHM
-		- Lancement du timer
+**Nutriscore.java:**
+* Construction de l'IHM
+* Lancement du timer
  
-**	TimerActionListener.java:**
-		- Construction et paramétrage de la requête HTTP
-		- Exécution de la requête
+**TimerActionListener.java:**
+* Construction et paramétrage de la requête HTTP
+* Exécution de la requête
 		
-**	TimeActionListenerTest.java:**
-		- Test de l'exécution de la requête HTTP
+**TimeActionListenerTest.java:**
+* Test de l'exécution de la requête HTTP
